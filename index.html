@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple Love Animation</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Arial", sans-serif;
+        overflow: hidden;
+      }
+
+      .container {
+        text-align: center;
+      }
+
+      .love-letters {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+        margin-bottom: 50px;
+      }
+
+      .letter {
+        font-size: 80px;
+        font-weight: bold;
+        color: #ff6b6b;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        opacity: 0;
+        transform: translateX(-200px);
+        transition: all 0.8s ease;
+      }
+
+      .play-button {
+        background: linear-gradient(45deg, #ff6b6b, #ee5a24);
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 18px;
+        border-radius: 50px;
+        cursor: pointer;
+        box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        transition: all 0.3s ease;
+      }
+
+      .play-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 107, 107, 0.6);
+      }
+
+      .hearts {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+      }
+
+      .heart {
+        position: absolute;
+        color: #ff6b6b;
+        font-size: 20px;
+        animation: heartFloat 2s ease-out forwards;
+      }
+
+      @keyframes heartFloat {
+        0% {
+          opacity: 1;
+          transform: translate(0, 0) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--random-x), var(--random-y)) scale(0.5);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="love-letters">
+        <div class="letter letter-l">L</div>
+        <div class="letter letter-o">O</div>
+        <div class="letter letter-v">V</div>
+        <div class="letter letter-e">E</div>
+      </div>
+
+      <button class="play-button" onclick="playSimpleAnimation()">
+        💖 Chạy Animation Đơn Giản
+      </button>
+
+      <div
+        class="instructions"
+        style="color: white; margin-top: 30px; font-size: 16px; opacity: 0.8"
+      >
+        Nhấn nút để xem animation LOVE đơn giản!
+      </div>
+    </div>
+
+    <div class="hearts" id="hearts"></div>
+
+    <script>
+      function playSimpleAnimation() {
+        console.log("Simple animation started!");
+
+        const letters = document.querySelectorAll(".letter");
+        const heartsContainer = document.getElementById("hearts");
+
+        // Reset letters
+        letters.forEach((letter) => {
+          letter.style.opacity = "0";
+          letter.style.transform = "translateX(-200px)";
+        });
+
+        // Animate letters one by one
+        letters.forEach((letter, index) => {
+          setTimeout(() => {
+            letter.style.opacity = "1";
+            letter.style.transform = "translateX(0)";
+            letter.style.color = "#ff6b6b";
+
+            // Add bounce effect
+            setTimeout(() => {
+              letter.style.transform = "translateX(0) scale(1.2)";
+              setTimeout(() => {
+                letter.style.transform = "translateX(0) scale(1)";
+              }, 200);
+            }, 400);
+          }, index * 300);
+        });
+
+        // Create hearts explosion
+        setTimeout(() => {
+          createHearts();
+        }, 1500);
+
+        // Fade out after 4 seconds
+        setTimeout(() => {
+          letters.forEach((letter) => {
+            letter.style.opacity = "0";
+            letter.style.transform = "translateX(0) scale(0.8)";
+          });
+        }, 4000);
+      }
+
+      function createHearts() {
+        const heartsContainer = document.getElementById("hearts");
+        const heartCount = 12;
+
+        for (let i = 0; i < heartCount; i++) {
+          const heart = document.createElement("div");
+          heart.className = "heart";
+          heart.innerHTML = "💖";
+
+          // Random position
+          const randomX = (Math.random() - 0.5) * 400;
+          const randomY = (Math.random() - 0.5) * 400;
+
+          heart.style.setProperty("--random-x", randomX + "px");
+          heart.style.setProperty("--random-y", randomY + "px");
+
+          heartsContainer.appendChild(heart);
+
+          // Remove heart after animation
+          setTimeout(() => {
+            heart.remove();
+          }, 2000);
+        }
+      }
+
+      // Auto play on load
+      window.addEventListener("load", () => {
+        setTimeout(playSimpleAnimation, 1000);
+      });
+    </script>
+  </body>
+</html>
